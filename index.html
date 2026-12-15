@@ -1,34 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe6">
   <title>Hangman</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <style>:root { --bg: #f4efe6; --accent: #e4572e; --icon-bg: rgba(0,0,0,.08); --icon-fg: #333; }</style>
 </head>
 <body>
-  <main id="game-container">
-    <canvas id="game" aria-label="Hangman game area"></canvas>
+  <!-- Original PewPlay notebook look: paper, wooden gallows, coral clue.
+       Used letters carry a tick or a cross, never colour alone. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-hang" viewBox="0 0 100 100">
+        <rect x="2" y="2" width="96" height="96" rx="16" fill="#f4efe6"/>
+        <g stroke-linecap="round" fill="none">
+          <path d="M22 84h52M34 84V18h34" stroke="#6b4f35" stroke-width="5"/>
+          <path d="M34 34 48 18" stroke="#6b4f35" stroke-width="4"/>
+          <path d="M68 18v10" stroke="#b08a5a" stroke-width="3"/>
+          <circle cx="68" cy="36" r="8" fill="#ffe3c9" stroke="#29335c" stroke-width="3.5"/>
+          <path d="M68 44v18M68 50 56 59M68 50l11 8" stroke="#29335c" stroke-width="3.5"/>
+        </g>
+        <text x="50" y="94" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="900" fill="#e4572e">A _ C</text>
+      </symbol>
+    </defs>
+  </svg>
 
-    <div class="topbar">
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
-      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+  <main id="app">
+    <div id="hud" class="hidden" aria-live="polite">
+      <span id="hud-turn" class="chip turn"></span>
+      <span id="hud-count" class="chip"></span>
+      <span id="hud-note" class="chip hidden"></span>
     </div>
 
-    <!-- Menu / pausa / fine partita -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-content">
-        <h1 id="overlay-title"></h1>
-        <p id="overlay-text"></p>
-        <div id="overlay-choices"></div>
-        <div id="overlay-buttons"></div>
+    <section id="stage" class="hidden" aria-label="Hangman game">
+      <p id="result" aria-live="polite"></p>
+      <div id="board"></div>
+      <div id="controls">
+        <button id="btn-next" class="pp-btn small primary hidden" type="button">Next word</button>
+        <button id="btn-resign" class="pp-btn small hidden" type="button">Give up</button>
+      </div>
+      <p id="hint"></p>
+    </section>
+
+    <div class="topbar">
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-hang"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Hangman</h1>
+            <p class="pp-start-lead">Guess the hidden word letter by letter before the drawing is complete. The category is your clue.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f4efe6"/><g stroke="#d9e2ee" stroke-width="1"><path d="M0 18h160M0 36h160M0 54h160M0 72h160"/></g><g stroke-linecap="round" fill="none"><path d="M38 76h64M52 76V16h40" stroke="#6b4f35" stroke-width="5"/><path d="M92 16v9" stroke="#b08a5a" stroke-width="3"/><circle cx="92" cy="33" r="8" fill="#ffe3c9" stroke="#29335c" stroke-width="3.5"/><path d="M92 41v17M92 47l-11 8M92 47l11 8" stroke="#29335c" stroke-width="3.5"/></g><text x="118" y="76" font-family="system-ui,sans-serif" font-size="13" font-weight="900" fill="#e4572e">A _ C</text><rect x="8" y="8" width="34" height="16" rx="8" fill="#29335c"/><text x="25" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
+            <h2 class="pp-mode-title">vs Computer</h2>
+            <p class="pp-mode-text">The computer hides a word from its notebook. Solve it to grow your streak.</p>
+            <div class="pp-seg" role="group" aria-label="Difficulty">
+              <button class="seg-btn lvl" type="button" data-level="0">Easy · 8</button>
+              <button class="seg-btn lvl" type="button" data-level="1">Normal · 6</button>
+              <button class="seg-btn lvl" type="button" data-level="2">Hard · 5</button>
+            </div>
+            <button id="btn-cpu" class="pp-btn primary" type="button">Play</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f4efe6"/><g stroke="#d9e2ee" stroke-width="1"><path d="M0 18h160M0 36h160M0 54h160M0 72h160"/></g><g stroke-linecap="round" fill="none"><path d="M30 76h56M42 76V18h34" stroke="#6b4f35" stroke-width="5"/><path d="M76 18v8" stroke="#b08a5a" stroke-width="3"/><circle cx="76" cy="33" r="7" fill="#ffe3c9" stroke="#29335c" stroke-width="3.5"/><path d="M76 40v15" stroke="#29335c" stroke-width="3.5"/></g><text x="104" y="48" font-family="system-ui,sans-serif" font-size="20" font-weight="900" fill="#29335c">_ _ _ _</text><circle cx="24" cy="80" r="8" fill="#e4572e"/><text x="24" y="83.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">1</text><rect x="128" y="72" width="16" height="16" rx="4" fill="#29335c"/><text x="136" y="83.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">2</text></svg>
+            <h2 class="pp-mode-title">2 players</h2>
+            <p class="pp-mode-text">One hides a word, the other guesses, then you swap. First to 50 points after a full pair of rounds wins.</p>
+            <button id="btn-duo" class="pp-btn primary" type="button">Play</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f4efe6"/><g stroke="#d9e2ee" stroke-width="1"><path d="M0 18h160M0 36h160M0 54h160M0 72h160"/></g><g stroke-linecap="round" fill="none"><path d="M42 76h64M56 76V18h38" stroke="#6b4f35" stroke-width="5"/><path d="M94 18v9" stroke="#b08a5a" stroke-width="3"/><circle cx="94" cy="34" r="7" fill="#ffe3c9" stroke="#29335c" stroke-width="3.5"/><path d="M94 41v15" stroke="#29335c" stroke-width="3.5"/></g><path d="M62 12a20 20 0 0 1 30 0M68 18a12 12 0 0 1 18 0" fill="none" stroke="#e4572e" stroke-width="3" stroke-linecap="round"/></svg>
+            <h2 class="pp-mode-title">Online</h2>
+            <p class="pp-mode-text">Hide a word for a friend with a room code, or a quick match. The word stays on the setter's device until the reveal.</p>
+            <button id="btn-online" class="pp-btn primary" type="button">Play online</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-hang"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Hangman</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Main menu</button>
+        </div>
       </div>
     </div>
   </main>
 
-  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
-  <script src="kit.js"></script>
+  <script src="multiplayer/firebase-config.js"></script>
+  <script src="multiplayer/pewplay-mp.js"></script>
+  <script src="multiplayer/pewplay-lobby.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

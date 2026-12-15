@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Hangman",
-  "description": "Guess the hidden word letter by letter before the drawing is complete, with a category as your clue. Classic Hangman, free in your browser.",
-  "about": "Hangman is the classic word-guessing game from the school notebook, redrawn with a clean paper look. A secret word is shown as a row of blanks, along with its category: animals, food, countries, sports, science, home, jobs or nature. Pick letters one at a time; every correct letter appears in all the right places, while every wrong one adds a stroke to the drawing.\n\nSolve the word before the figure is complete to keep your winning streak going. Three difficulty levels change how many mistakes you can afford and how long the words are, and Easy reveals one letter to get you started.\n\nWith more than a hundred words to discover, it is a quick and satisfying way to test your vocabulary and your spelling.",
-  "howToPlay": "Choose letters with the on-screen keyboard or your physical keyboard. Correct letters fill in the blanks; wrong letters cost one guess and add to the drawing. Find the whole word before you run out of guesses, then move on to the next word to build your streak.",
+  "description": "Guess the hidden word letter by letter before the drawing is complete. Solo, with a friend on one device, or online. Classic Hangman, free in your browser.",
+  "about": "Hangman is the classic word-guessing game from the school notebook, redrawn with a clean paper look. A secret word is shown as a row of blanks, along with its category: animals, food, countries, sports, science, home, jobs or nature. Pick letters one at a time; every correct letter appears in all the right places, while every wrong one adds a stroke to the drawing.\n\nAgainst the computer, three difficulty levels change how many mistakes you can afford and how long the words are, Easy reveals one letter to get you started, and solving words builds your streak.\n\nWith a friend, one of you hides a word — picked from the notebook or typed by hand — and the other guesses, then you swap roles. Solving scores 10 points plus 2 for every guess left; completing the drawing scores 15 for the setter. First to 50 points after a full pair of rounds wins the match, on the same device or online with a room code.",
+  "howToPlay": "Choose letters with the on-screen keyboard or your physical keyboard. Correct letters fill in the blanks; wrong letters cost one guess and add to the drawing. Find the whole word before you run out of guesses. In two-player games, hide a word for your rival, then swap roles each round.",
   "controls": [
     {
       "input": "Keyboard A – Z",
@@ -11,7 +11,7 @@
     },
     {
       "input": "Tap / Click",
-      "action": "Use the on-screen keyboard"
+      "action": "Use the on-screen keyboard, pick a category and lock a word"
     },
     {
       "input": "Enter",
@@ -40,6 +40,14 @@
     {
       "question": "How many mistakes can I make?",
       "answer": "Eight on Easy, six on Normal and five on Hard. The drawing grows with every wrong letter."
+    },
+    {
+      "question": "Can I play Hangman with a friend?",
+      "answer": "Yes. In 2 players mode one of you hides a word on this device and the other guesses, then you swap roles each round. First to 50 points after a full pair of rounds wins."
+    },
+    {
+      "question": "Can I play Hangman online?",
+      "answer": "Yes. Create a room and share the six-letter code, join with a code, or pick a quick match. The hidden word stays on the setter's device until it is revealed at the end of the round."
     }
   ],
   "category": "Word",
@@ -48,10 +56,11 @@
     "word game",
     "spelling",
     "classic",
-    "vocabulary"
+    "vocabulary",
+    "multiplayer"
   ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer",
+  "playMode": "Both",
   "orientation": "any",
   "cover": "cover.png",
   "screenshots": [
