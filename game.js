@@ -271,19 +271,33 @@
     };
   }
   function broadcastState() { if (room && mode === 'online') sendMsg(publicState()); }
+  // Firebase RTDB (relay) drops null values and empty arrays/objects and
+  // stores arrays as objects: a state sent with guessed: [] arrives with
+  // no guessed field at all. Normalize everything array-like on receipt
+  // (the direct WebRTC path preserves JSON, the relay path does not).
+  function asArray(v) {
+    if (Array.isArray(v)) return v;
+    if (v && typeof v === 'object') {
+      return Object.keys(v).sort(function (a, b) { return a - b; })
+        .map(function (k) { return v[k]; });
+    }
+    return [];
+  }
   function applyState(m) {
     if (!m || m.seq <= appliedSeq) return;
     if (m.gameNo !== gameNo) return;
     appliedSeq = m.seq;
-    var prevGuessed = S ? S.guessed.length : 0;
+    var prevGuessed = S && S.guessed ? S.guessed.length : 0;
     var prevPhase = S ? S.phase : '';
     var keepWord = (S && S.setter === mySlot && m.setter === mySlot) ? S.word : null;
+    var scores = asArray(m.scores);
     S = {
       phase: m.phase, round: m.round, setter: m.setter, firstSetter: m.firstSetter,
-      scores: m.scores, word: keepWord, cat: m.cat, len: m.len,
-      revealed: m.revealed, guessed: m.guessed, wrong: m.wrong, lives: m.lives,
-      roundWinner: m.roundWinner, points: m.points,
-      over: m.over, winner: m.winner, reason: m.reason || '', reveal: m.reveal
+      scores: [scores[0] || 0, scores[1] || 0], word: keepWord, cat: m.cat || '', len: m.len || 0,
+      revealed: asArray(m.revealed), guessed: asArray(m.guessed),
+      wrong: m.wrong || 0, lives: m.lives || DUEL_LIVES,
+      roundWinner: m.roundWinner, points: m.points || 0,
+      over: !!m.over, winner: m.winner, reason: m.reason || '', reveal: m.reveal || null
     };
     if (S.phase === 'set') {
       setWord = ''; showWord = false;
