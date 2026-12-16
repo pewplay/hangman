@@ -29,11 +29,24 @@
   </svg>
 
   <main id="app">
-    <div id="hud" class="hidden" aria-live="polite">
-      <span id="hud-turn" class="chip turn"></span>
-      <span id="hud-count" class="chip"></span>
-      <span id="hud-note" class="chip hidden"></span>
+    <div id="hud-mode" class="hidden">
+      <div class="mode-name" id="hud-mode-name">vs Computer</div>
+      <div class="mode-turn" id="hud-turn" aria-live="polite"></div>
     </div>
+
+    <div id="scoreboard" class="hidden">
+      <div class="sb-side left" id="sb-side-l">
+        <div class="sb-name" id="sb-name-l">Streak</div>
+        <div class="sb-score" id="sb-score-l">0</div>
+      </div>
+      <div class="sb-mid"><span id="sb-mid-label">SOLVE THE WORD</span><span id="hud-count" class="sr-only"></span><span id="hud-note" class="hidden"></span></div>
+      <div class="sb-side right" id="sb-side-r">
+        <div class="sb-name" id="sb-name-r">Best</div>
+        <div class="sb-score" id="sb-score-r">0</div>
+      </div>
+    </div>
+
+    <div id="ping" class="hidden"><span class="dot">●</span> <span id="ping-ms">– ms</span></div>
 
     <section id="stage" class="hidden" aria-label="Hangman game">
       <p id="result" aria-live="polite"></p>
@@ -46,6 +59,9 @@
     </section>
 
     <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
@@ -60,12 +76,12 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-hang"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Hangman</h1>
-            <p class="pp-start-lead">Guess the hidden word letter by letter before the drawing is complete. The category is your clue.</p>
+            <p class="pp-start-lead">Guess the hidden word letter by letter on the notebook page before the drawing is complete. The category is your only clue; streak and score sit big at the top, and the red button top-right is fullscreen.</p>
           </div>
         </header>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f4efe6"/><g stroke="#d9e2ee" stroke-width="1"><path d="M0 18h160M0 36h160M0 54h160M0 72h160"/></g><g stroke-linecap="round" fill="none"><path d="M38 76h64M52 76V16h40" stroke="#6b4f35" stroke-width="5"/><path d="M92 16v9" stroke="#b08a5a" stroke-width="3"/><circle cx="92" cy="33" r="8" fill="#ffe3c9" stroke="#29335c" stroke-width="3.5"/><path d="M92 41v17M92 47l-11 8M92 47l11 8" stroke="#29335c" stroke-width="3.5"/></g><text x="118" y="76" font-family="system-ui,sans-serif" font-size="13" font-weight="900" fill="#e4572e">A _ C</text><rect x="8" y="8" width="34" height="16" rx="8" fill="#29335c"/><text x="25" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f4efe6"/><g stroke="#d9e2ee" stroke-width="1"><path d="M0 18h160M0 36h160M0 54h160M0 72h160"/></g><g stroke-linecap="round" fill="none"><path d="M38 76h64M52 76V16h40" stroke="#6b4f35" stroke-width="5"/><path d="M92 16v9" stroke="#b08a5a" stroke-width="3"/><circle cx="92" cy="33" r="8" fill="#ffe3c9" stroke="#29335c" stroke-width="3.5"/><path d="M92 41v17M92 47l-11 8M92 47l11 8" stroke="#29335c" stroke-width="3.5"/></g><text x="118" y="76" font-family="system-ui,sans-serif" font-size="13" font-weight="900" fill="#e4572e">A _ C</text><rect x="8" y="8" width="34" height="16" rx="4" fill="#29335c"/><text x="25" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
             <h2 class="pp-mode-title">vs Computer</h2>
             <p class="pp-mode-text">The computer hides a word from its notebook. Solve it to grow your streak.</p>
             <div class="pp-seg" role="group" aria-label="Difficulty">
@@ -84,7 +100,7 @@
           <article class="pp-mode">
             <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f4efe6"/><g stroke="#d9e2ee" stroke-width="1"><path d="M0 18h160M0 36h160M0 54h160M0 72h160"/></g><g stroke-linecap="round" fill="none"><path d="M42 76h64M56 76V18h38" stroke="#6b4f35" stroke-width="5"/><path d="M94 18v9" stroke="#b08a5a" stroke-width="3"/><circle cx="94" cy="34" r="7" fill="#ffe3c9" stroke="#29335c" stroke-width="3.5"/><path d="M94 41v15" stroke="#29335c" stroke-width="3.5"/></g><path d="M62 12a20 20 0 0 1 30 0M68 18a12 12 0 0 1 18 0" fill="none" stroke="#e4572e" stroke-width="3" stroke-linecap="round"/></svg>
             <h2 class="pp-mode-title">Online</h2>
-            <p class="pp-mode-text">Hide a word for a friend with a room code, or a quick match. The word stays on the setter's device until the reveal.</p>
+            <p class="pp-mode-text">Hide a word for a friend with a room code, or a quick match. The word stays on the setter's device until the reveal; a mini ping sits bottom-left.</p>
             <button id="btn-online" class="pp-btn primary" type="button">Play online</button>
           </article>
         </div>
