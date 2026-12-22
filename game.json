@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Hangman",
-  "description": "Guess the hidden word letter by letter on a notebook page before the drawing is complete. Solo streak, friend on one device, or online — free in your browser.",
-  "about": "Hangman is the classic word-guessing game from the school notebook: cream lined paper with a coral margin rule, navy ink and a wooden gallows. A secret word is shown as a row of blanks, along with its category: animals, food, countries, sports, science, home, jobs or nature. Tap letters on the on-screen keyboard (or use your physical keyboard); every correct letter appears in all the right places with a tick, while every wrong one is crossed out and adds a stroke to the drawing.\n\nAgainst the computer, Easy, Normal and Hard change how many mistakes you can afford (8, 6 or 5) and how long the words are, Easy reveals one letter to get you started, and solving words builds your streak — streak and best sit big in the scoreboard at the top centre, with the mode at the top left.\n\nWith a friend, one of you hides a word — picked from the notebook or typed by hand — and the other guesses, then you swap roles. Solving scores 10 points plus 2 for every guess left; completing the drawing scores 15 for the setter. First to 50 points after a full pair of rounds wins the match, on the same device or online with a room code or quick match, where the word stays on the setter's device until the reveal and a mini ping readout sits at the bottom left. The red button at the top right switches fullscreen on and off from inside the game, in the menu too.",
-  "howToPlay": "Tap a letter on the on-screen keyboard, or press A–Z on your keyboard. Correct letters fill in the blanks; wrong letters cost one guess and add to the drawing. Find the whole word before you run out of guesses — the category above the blanks is your clue, and streak/best (or the match score, first to 50) is shown big at the top. In two-player games, hide a word for your rival, then swap roles each round. Online, share a code or use quick match; the mini ping sits bottom-left. The red button top-right toggles fullscreen (also in the menu); Esc leaves fullscreen first, then pauses.",
+  "seoTitle": "Hangman: Free Word Guessing Game, 2 Player Online",
+  "description": "Hangman is a free online word game: guess the hidden word letter by letter, solo for a streak or against a friend on one device or online.",
+  "about": "Hangman is the classic word-guessing game from the school notebook: cream lined paper with a coral margin rule, navy ink and a wooden gallows. A secret word is shown as a row of blanks, along with its category: animals, food, countries, sports, science, home, jobs or nature. Tap letters on the on-screen keyboard (or use your physical keyboard); every correct letter appears in all the right places with a tick, while every wrong one is crossed out and adds a stroke to the drawing.\n\nAgainst the computer, Easy, Normal and Hard change how many mistakes you can afford (8, 6 or 5) and how long the words are, Easy reveals one letter to get you started, and solving words builds your streak — streak and best sit big in the scoreboard at the top centre, with the mode at the top left.\n\nWith a friend, one of you hides a word — picked from the notebook or typed by hand — and the other guesses, then you swap roles. Solving scores 10 points plus 2 for every guess left; completing the drawing scores 15 for the setter. First to 50 points after a full pair of rounds wins the match, on the same device or online with a room code or quick match, where the word stays on the setter's device until the reveal.",
+  "howToPlay": "Your goal in Hangman is to reveal the hidden word before the drawing is finished. Tap letters on the on-screen keyboard or type A to Z. A correct letter appears everywhere it belongs, while a wrong one costs a guess and adds to the drawing. The category above the blanks is your clue.\n\nAgainst the computer you get 8 mistakes on Easy, 6 on Normal and 5 on Hard, Easy reveals one letter, and solved words build your streak. With a friend, one hides a word and the other guesses, then you swap roles. Solving scores 10 points plus 2 per guess left, and a completed drawing gives the setter 15. First to 50 after a full pair of rounds wins, on one device or online.",
   "controls": [
     {
       "input": "Tap / Click a letter",
@@ -34,18 +35,24 @@
     "Start with the vowels A, E, I and O: almost every word has at least one.",
     "Then try common consonants such as R, S, T, N and L.",
     "Use the category to think of words with the right length.",
-    "Once a few letters are showing, guess the most likely word instead of single letters.",
-    "Online, the small ping at the bottom left shows how fast your connection is.",
-    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
+    "Once a few letters are showing, guess the most likely word instead of single letters."
   ],
   "faq": [
+    {
+      "question": "How do you win at Hangman?",
+      "answer": "Start with the vowels, then try common consonants such as R, S, T, N and L. Use the category to narrow your ideas, and guess the whole set of blanks before your mistakes run out."
+    },
+    {
+      "question": "What word categories are in the game?",
+      "answer": "Words come from eight categories: animals, food, countries, sports, science, home, jobs and nature. The category is shown above the blanks to help you guess."
+    },
     {
       "question": "Is Hangman free to play?",
       "answer": "Yes. Hangman is free and runs in your browser, with no download or sign-up."
     },
     {
       "question": "Can I play on a phone or tablet?",
-      "answer": "Yes. Just tap the letters: the large on-screen keyboard is made for touch, the notebook page fits portrait and landscape, and the red button top-right opens fullscreen."
+      "answer": "Yes. Just tap the letters: the large on-screen keyboard is made for touch, and the notebook page fits portrait and landscape."
     },
     {
       "question": "How many mistakes can I make?",
@@ -57,7 +64,7 @@
     },
     {
       "question": "Can I play Hangman online?",
-      "answer": "Yes. Create a room and share the six-letter code, join with a code, or pick a quick match. The hidden word stays on the setter's device until it is revealed at the end of the round, and a mini ping readout sits at the bottom left."
+      "answer": "Yes. Create a room and share the six-letter code, join with a code, or pick a quick match. The hidden word stays on the setter's device until it is revealed at the end of the round."
     }
   ],
   "category": "Word",
